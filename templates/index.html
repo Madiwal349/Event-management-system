@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Upcoming Events</h1>
+<div class="events-grid">
+  {% for e in events %}
+  <div class="card">
+    <h2>{{ e.title }}</h2>
+    <p class="muted">{{ e.date }} · {{ e.time }}</p>
+    <p class="desc">{{ e.description }}</p>
+    <div class="card-meta">
+      <span>{{ e.location }}</span>
+      <span>₹{{ '%.2f'|format(e.price) }}</span>
+    </div>
+    <div class="card-actions">
+      <a class="btn" href="{{ url_for('event_detail', event_id=e.id) }}">View</a>
+      <form action="{{ url_for('book') }}" method="post" style="display:inline;">
+        <input type="hidden" name="event_id" value="{{ e.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button class="btn ghost" type="submit">Quick Book</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

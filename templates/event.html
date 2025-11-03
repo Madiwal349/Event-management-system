@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="event-hero">
+  <h1>{{ event.title }}</h1>
+  <p class="muted">{{ event.date }} · {{ event.time }} · {{ event.location }}</p>
+</div>
+<div class="event-detail">
+  <div class="left">
+    <p>{{ event.description }}</p>
+    <p><strong>Price:</strong> ₹{{ '%.2f'|format(event.price) }}</p>
+    <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+    <p><strong>Remaining:</strong> {{ remaining }}</p>
+  </div>
+  <aside class="right">
+    <form action="{{ url_for('book') }}" method="post" class="booking-form">
+      <input type="hidden" name="event_id" value="{{ event.id }}">
+      <label>Name <input type="text" name="name" value="{{ user.name }}" readonly></label>
+      <label>Email <input type="email" name="email" value="{{ user.email }}" readonly></label>
+      <label>Quantity <input type="number" name="quantity" value="1" min="1" max="{{ remaining }}" required></label>
+      <button class="btn primary">Book Now</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

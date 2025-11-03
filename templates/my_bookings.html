@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>My Bookings</h1>
+<table class="bookings-table">
+  <thead><tr><th>Event</th><th>Qty</th><th>When</th></tr></thead>
+  <tbody>
+    {% for b in bookings %}
+    <tr><td>{{ b['title'] }}</td><td>{{ b['quantity'] }}</td><td>{{ b['booked_at'] }}</td></tr>
+    {% else %}
+    <tr><td colspan="3">No bookings yet</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
