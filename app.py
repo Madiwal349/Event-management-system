@@ -12,6 +12,7 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
+
 def init_db():
     if not os.path.exists(DB_FILE):
         conn = get_db()
@@ -30,12 +31,15 @@ def init_db():
         conn.commit()
         conn.close()
 
+
 app = Flask(__name__)
 app.secret_key = "change_this_secret_for_prod"
+
 
 @app.before_request
 def ensure_db():
     init_db()
+
 
 def current_user():
     uid = session.get("user_id")
@@ -46,6 +50,7 @@ def current_user():
     db.close()
     return user
 
+
 @app.route("/")
 def home():
     if "user_id" not in session:
@@ -54,6 +59,7 @@ def home():
     events = db.execute("SELECT * FROM events ORDER BY date").fetchall()
     db.close()
     return render_template("index.html", events=events, user=current_user())
+
 
 @app.route("/event/<int:event_id>")
 def event_detail(event_id):
@@ -68,6 +74,7 @@ def event_detail(event_id):
     remaining = event["capacity"] - booked
     db.close()
     return render_template("event.html", event=event, remaining=remaining, user=current_user())
+
 
 @app.route("/book", methods=["POST"])
 def book():
@@ -102,6 +109,7 @@ def book():
     flash("Booking successful!", "success")
     return redirect(url_for("event_detail", event_id=event_id))
 
+
 @app.route("/register", methods=["GET","POST"])
 def register():
     if request.method == "POST":
@@ -125,6 +133,7 @@ def register():
         return redirect(url_for("login"))
     return render_template("register.html")
 
+
 @app.route("/login", methods=["GET","POST"])
 def login():
     if request.method == "POST":
@@ -144,6 +153,7 @@ def login():
         return redirect(url_for("home"))
     return render_template("login.html")
 
+
 @app.route("/logout")
 def logout():
     session.clear()
@@ -159,6 +169,7 @@ def admin_required(fn):
             return redirect(url_for("home"))
         return fn(*args, **kwargs)
     return wrapper
+
 
 @app.route("/admin", methods=["GET","POST"])
 @admin_required
@@ -179,6 +190,7 @@ def admin_page():
     events = db.execute("SELECT * FROM events ORDER BY date DESC").fetchall()
     db.close()
     return render_template("admin.html", events=events, user=current_user())
+
 
 @app.route("/my_bookings")
 def my_bookings():
